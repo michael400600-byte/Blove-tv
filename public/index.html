@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Blove TV - Conoce gente de todo el mundo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+</head>
+<body>
+  <!-- PANTALLA DE INICIO -->
+  <div id="screen-start" class="screen active">
+    <div class="start-top">
+      <canvas id="static-canvas" class="static-bg"></canvas>
+      <div class="top-overlay">
+        <button id="btn-settings" class="btn-gear">&#9881;</button>
+        <div class="logo-area">
+          <div class="logo-badge">
+            <div class="tv-icon">
+              <span class="tv-text">Blove</span>
+              <span class="tv-label">TV</span>
+            </div>
+            <div class="person-icon">&#128100;</div>
+          </div>
+        </div>
+        <div class="start-toggle-area">
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-start">
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label">INICIAR</span>
+        </div>
+        <div class="users-online">
+          <span class="online-dot"></span>
+          <span id="users-count">421.841</span> usuarios en linea
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-buttons">
+      <button id="btn-gender" class="filter-btn">
+        <span>SOY</span>
+        <span class="filter-emoji">&#128118;</span>
+      </button>
+      <button id="btn-country" class="filter-btn">
+        <span>PAIS</span>
+        <span class="filter-emoji" id="country-flag">&#127465;&#127476;</span>
+      </button>
+    </div>
+
+    <div class="camera-preview">
+      <video id="preview-video" autoplay playsinline muted></video>
+      <div id="camera-placeholder" class="camera-placeholder">
+        <span>&#128247;</span>
+        <p>Toca INICIAR para activar la camara</p>
+      </div>
+    </div>
+
+    <div class="disclaimer-bar">
+      <span class="disclaimer-icon">&#128250;</span>
+      <p>Al usar este chat de video, aceptas nuestras <a href="#" class="rules-link">reglas</a>. Los infractores seran prohibidos. Manten tu rostro visible en el marco de la camara.</p>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-tab="profile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="nav-btn" data-tab="search">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-btn active" data-tab="chat">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </button>
+      <button class="nav-btn" data-tab="messages">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </button>
+      <button class="nav-btn" data-tab="favorites">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </button>
+    </nav>
+
+    <!-- Modal pais -->
+    <div id="country-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Selecciona tu pais</h3>
+          <button id="close-modal" class="btn-close-modal">&#10005;</button>
+        </div>
+        <div class="modal-body">
+          <div class="country-list" id="country-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE VIDEOLLAMADA -->
+  <div id="screen-chat" class="screen">
+    <div class="chat-container">
+      <div class="videos-wrapper">
+        <div class="video-box remote-video-box">
+          <video id="remote-video" autoplay playsinline></video>
+          <div id="remote-status" class="video-status">
+            <div class="searching-animation">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+            <p>Buscando a alguien...</p>
+          </div>
+          <div id="partner-info" class="partner-info hidden">
+            <span id="partner-country-label"></span>
+          </div>
+        </div>
+        <div class="video-box local-video-box">
+          <video id="local-video" autoplay playsinline muted></video>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="btn-stop" class="ctrl-btn ctrl-stop" title="Detener">
+          <span>&#9632;</span>
+          <small>Detener</small>
+        </button>
+        <button id="btn-next" class="ctrl-btn ctrl-next" title="Siguiente">
+          <span>&#9193;</span>
+          <small>Siguiente</small>
+        </button>
+        <button id="btn-toggle-mic" class="ctrl-btn" title="Micro">
+          <span id="mic-icon">&#127908;</span>
+          <small>Micro</small>
+        </button>
+        <button id="btn-toggle-cam" class="ctrl-btn" title="Camara">
+          <span id="cam-icon">&#128247;</span>
+          <small>Camara</small>
+        </button>
+        <button id="btn-toggle-chat" class="ctrl-btn" title="Chat">
+          <span>&#128172;</span>
+          <small>Chat</small>
+        </button>
+      </div>
+
+      <div id="chat-panel" class="chat-panel hidden">
+        <div class="chat-header">
+          <h3>Chat</h3>
+          <button id="btn-close-chat" class="btn-close-chat">&#10005;</button>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Escribe un mensaje..." autocomplete="off">
+          <button id="btn-send-msg" class="btn-send">&#10148;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
